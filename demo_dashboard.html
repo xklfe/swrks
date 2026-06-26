@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River Pollution Demo</title>
+<style>
+body{font-family:Segoe UI,Microsoft YaHei,sans-serif;margin:0;background:#f3f6f8;color:#17212b}
+main{max-width:1120px;margin:auto;padding:28px}
+h1{font-size:28px;margin:0 0 8px} .sub{color:#566674;margin-bottom:22px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.metric,.panel{background:white;border:1px solid #dce3e8;padding:16px;border-radius:6px}
+.metric strong{display:block;font-size:25px;color:#0b6b62;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+img{width:100%;display:block} table{width:100%;border-collapse:collapse}
+th,td{padding:9px;border-bottom:1px solid #e4eaee;text-align:right} th:first-child,td:first-child{text-align:left}
+code{background:#eef2f5;padding:2px 5px} @media(max-width:760px){.metrics,.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>河流污染扩散与预测 Demo</h1>
+<div class="sub">Delft3D FM + GAT + CNN + BiLSTM + Attention + QGIS + ParaView</div>
+<section class="metrics">
+<div class="metric">事件 AUC<strong>0.7973090277777778</strong></div>
+<div class="metric">Precision<strong>0.778</strong></div>
+<div class="metric">Recall<strong>0.438</strong></div>
+<div class="metric">测试正样本率<strong>0.100</strong></div>
+</section>
+<section class="grid">
+<div class="panel"><h2>预测效果</h2><img src="figures/prediction_vs_true.png"></div>
+<div class="panel"><h2>选中事件</h2><img src="figures/selected_event_context.png"></div>
+<div class="panel"><h2>GAT 河网关系</h2><img src="figures/gat_adjacency.png"></div>
+<div class="panel"><h2>训练过程</h2><img src="figures/training_loss.png"></div>
+</section>
+<section class="panel" style="margin-top:16px"><h2>站点误差</h2>
+<table><thead><tr><th>站点</th><th>MAE</th><th>RMSE</th><th>R²</th></tr></thead><tbody><tr><td>A</td><td>0.044</td><td>0.045</td><td>-15.223</td></tr><tr><td>B</td><td>0.109</td><td>0.186</td><td>-0.226</td></tr><tr><td>C</td><td>0.110</td><td>0.166</td><td>0.094</td></tr><tr><td>D</td><td>0.125</td><td>0.168</td><td>0.139</td></tr><tr><td>E</td><td>0.124</td><td>0.179</td><td>-0.004</td></tr></tbody></table>
+</section>
+<section class="panel" style="margin-top:16px"><h2>外部软件产物</h2>
+<p>QGIS图层：<code>outputs/qgis/*.geojson</code></p>
+<p>ParaView时序：<code>outputs/paraview/pollution_forecast.pvd</code></p>
+<p>Delft3D站点水动力：<code>outputs/delft3d_station_hydrodynamics.csv</code></p>
+</section>
+</main></body></html>
